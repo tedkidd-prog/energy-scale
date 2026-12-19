@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Step On This Scale – Home Energy Efficiency Calculator</title>
-<meta name="description" content="Recreation of Ted Kidd's 2012 Home Energy Efficiency Calculator: enter your annual heating fuel use and square footage to see how your home measures up and your energy savings opportunity.">
+<meta name="description" content="Recreation of Ted Kidd's 2012 Home Energy Efficiency Calculator: enter your annual heating fuel use and square footage to see how your home measures up and your weatherization opportunity for improving comfort.">
 <style>
   :root{
     --red:#d32011; --green:#2e9e3a; --ink:#1d1d1f; --muted:#555;
@@ -82,6 +82,7 @@
   .key dt{font-weight:bold; margin-top:10px}
   .key dd{margin:2px 0 0}
   .tag{display:inline-block; padding:1px 8px; color:#fff; font-weight:bold; border-radius:2px; margin-right:4px}
+  section.learned p{font-size:1.05rem}
   .note{background:#f6f6f6; border-left:4px solid #bbb; padding:8px 12px; font-size:.9rem; color:#333}
   footer{margin-top:30px; font-size:.82rem; color:var(--muted); text-align:center}
   a{color:#0b57d0}
@@ -116,6 +117,33 @@
   @media (max-width: 360px){
     .popup{left:188px}
     .marker .who{display:none}
+  }
+
+  .popup .body .seekey{margin-top:10px; font-size:.9em; color:#444}
+  @media (max-width: 600px){
+    .wrap{padding-top:4px}
+    h1.hero{font-size:1.16rem}
+    .why{font-size:.8rem; margin:3px auto 4px; line-height:1.25}
+    .how{font-size:.82rem; margin:2px auto 4px}
+    .bar{padding:2px 6px}
+    .intro{margin:3px 8px 1px}
+    form.inputs{gap:3px 8px; padding:1px 8px 4px}
+    input[type=number], select{padding:3px 6px}
+    button.calcbtn{padding:3px 20px}
+    .results{height:392px}
+    .marker .who{display:none}
+    .marker .tri{border-top-width:8px; border-bottom-width:8px; border-right-width:13px}
+    .popup{left:172px; right:5px}
+    .popup .head{font-size:.9rem; line-height:1.15; padding:4px 4px}
+    .popup .body{padding:6px 7px 7px; font-size:.78rem; line-height:1.28}
+    .popup .body p{margin:0 0 5px}
+    .popup .body .seekey{display:none}
+  }
+  @media (min-width: 601px){
+    .wrap{padding-top:2px}
+    h1.hero{margin-bottom:0}
+    .why{margin-top:2px; margin-bottom:4px}
+    .how{margin-bottom:3px}
   }
 </style>
 </head>
@@ -161,16 +189,21 @@
       <div class="popup" id="popup" hidden>
         <div class="head" id="popHead"></div>
         <div class="body">
-          <p id="popBody"></p>
-          <p>See key to Benchmarks below.</p>
+          <div id="popBody"></div>
+          <p class="seekey">See key to pop-up categories below.</p>
         </div>
       </div>
     </div>
   </div>
   <p class="caption">Enter your annual use, house size. Click CALCULATE</p>
-  <p class="caption">a pop up triangle estimates your <span class="opp">ENERGY OPPORTUNITY</span>.</p>
+  <p class="caption">a pop up triangle estimates your <span class="opp">WEATHERIZATION OPPORTUNITY</span>.</p>
   <p class="credit">Energy Efficiency Specialists - eesny.com</p>
   <p class="summary" id="summary"></p>
+
+  <section class="below learned" id="learned">
+    <h2>What we've learned since this calculator was created</h2>
+    <p>In the 10+ years since this calculator was originally created, we found that <strong>very few houses have an opportunity for significant energy savings</strong>, that <strong>most people simply want their house to be more comfortable</strong>, and that <strong>choosing better, more appropriately sized equipment tends to lead to very happy customers</strong>. <strong>Maybe 5 to 10% of homes need targeted deficiencies addressed, and well under 1% (much less than 1%) of homes have deficiencies so significant that comprehensive home performance, or full weatherization, is truly necessary.</strong> So read your result on the scale as a guide to your <strong>weatherization opportunity for improving comfort</strong>: a house near the top is likely to have targeted deficiencies worth addressing to become comfortable, while a house near the bottom is likely to solve its comfort issues by choosing more versatile equipment.</p>
+  </section>
 
   <section class="below" id="diy">
     <h2>How to find your annual heating (and cooling) usage on your own</h2>
@@ -184,16 +217,15 @@
 
   <section class="below" id="key">
     <h2>What does it mean? Look below: Key to 4 pop up categories</h2>
-    <p>From the original 2011–2013 calculator page:</p>
     <dl class="key">
-      <dt><span class="tag" style="background:#e02020">$$$ – GREAT opportunity</span> Probable 50-70% energy reduction opportunity.</dt>
-      <dd>This indicates a very expensive energy bill. You may also have difficulty keeping the home evenly comfortable (because most of the heat created is quickly going outdoors). This home typically has snow melting off the roof before other homes in the neighborhood and ice damming may be a frustrating and costly problem. Often this homeowner has spent money trying to improve efficiency and been frustrated with modest to poor results.</dd>
-      <dt><span class="tag" style="background:#f2b320;color:#fff">$$ – Good opportunity</span> Probable 20-50% energy reduction opportunity.</dt>
-      <dd>Usually these homeowners want to see me because they feel the money they are spending on energy does not balance with the comfort they are receiving. These people want to understand where the best opportunities for improvement lie before investing in improvements rather than using the old "throw money and hope" approach. If you heat with Oil or Propane, the dollar savings opportunity can be quite significant.</dd>
-      <dt><span class="tag" style="background:#9ccb3b">$ – Some opportunity</span> Probable 10-20% energy reduction opportunity.</dt>
-      <dd>If you fall in this category your dollar savings opportunity is probably not great unless your house is bigger than 2500 square feet and/or you heat with propane or oil. If you heat with Natural Gas and fall into this category your motivation would be comfort imbalance issues, problems with ice dams, or your equipment has passed its life expectancy and you want to thoroughly explore your options and avoid making a 15-20 year mistake.</dd>
-      <dt><span class="tag" style="background:#2e8b3a">Small Opportunity</span> Probable 5-10% savings without extreme measures.</dt>
-      <dd>Basically anybody could get to Net Zero Energy Home, but at what cost? You spend more fueling your Prius than your home. While cost effective opportunities to stop wasting energy are plentiful, once those are addressed further improvements tend NOT to be about saving money. Homeowners with energy use approaching net zero want energy independence and are willing to pay a premium for it.</dd>
+      <dt><span class="tag" style="background:#e02020">Great Weatherization Opportunity</span> Great opportunity for improving comfort with weatherization.</dt>
+      <dd>Even choosing the best HVAC is unlikely to solve your comfort issues. You may have difficulty keeping the home evenly comfortable because most of the heat created is quickly going outdoors. This home typically has snow melting off the roof before other homes in the neighborhood, and ice damming may be a frustrating and costly problem. Consider weatherization, or weatherization diagnostics, ahead of or alongside HVAC replacement.</dd>
+      <dt><span class="tag" style="background:#f2b320;color:#fff">Good Weatherization Opportunity</span> Good opportunity for improving comfort with weatherization.</dt>
+      <dd>There is still enough room to improve the house itself that weatherization diagnostics are worth checking alongside your equipment choices. Homeowners here often feel the comfort they are getting does not match what they are spending, and want to understand where the best opportunities for improvement lie before investing, rather than using the old "throw money and hope" approach.</dd>
+      <dt><span class="tag" style="background:#9ccb3b">Modest Weatherization Opportunity</span> Modest opportunity for comfort improvements from weatherization.</dt>
+      <dd>Your house already performs reasonably well, so choosing more versatile HVAC equipment is increasingly likely to do the heavy lifting on comfort. Weatherization may still help with comfort imbalances or ice dams, but it is less likely to be the main fix.</dd>
+      <dt><span class="tag" style="background:#2e8b3a">Very Small Weatherization Opportunity</span> Very small opportunity for weatherization causing comfort improvements, and high likelihood that choosing more versatile equipment will solve comfort issues.</dt>
+      <dd>A house that already performs this well has little left to gain from weatherization. If comfort issues remain, look first at choosing more versatile HVAC equipment.</dd>
     </dl>
     <p style="margin-top:14px"><em>Remember, energy efficiency doesn't mean turning back the thermostat… …it means keeping the heat in the house!</em></p>
   </section>
@@ -241,12 +273,19 @@
     electric: {unit:'kWh',     thermsPerUnit:3412/100000}
   };
 
-  // Pop-up categories (text verbatim from archived result screenshots).
+  // Pop-up categories: weatherization opportunity for improving comfort (updated Dec 2026 at Ted's request).
   var CATS = {
-    great: {head:'$$$&nbsp; Great Opportunity', body:'50-70% Energy Reduction not uncommon', color:'#e02020', name:'$$$ Great Opportunity'},
-    good:  {head:'$$&nbsp; Good Opportunity',  body:'20-50% Energy Reduction not uncommon', color:'#f2b320', name:'$$ Good Opportunity'},
-    some:  {head:'$&nbsp; Some Opportunity',   body:'10-20% Energy Reduction not uncommon', color:'#9ccb3b', name:'$ Some Opportunity'},
-    small: {head:'Small Opportunity',          body:'5-10% Energy Reduction not uncommon',  color:'#2e8b3a', name:'Small Opportunity'}
+    great: {head:'Great Weatherization Opportunity', color:'#e02020', name:'Great Weatherization Opportunity',
+            body:['Great opportunity for improving comfort with weatherization.',
+                  'Even choosing the best HVAC is unlikely to solve your comfort issues, so consider weatherization or weatherization diagnostics ahead of HVAC replacement.']},
+    good:  {head:'Good Weatherization Opportunity', color:'#f2b320', name:'Good Weatherization Opportunity',
+            body:['Good opportunity for improving comfort with weatherization.',
+                  'Weatherization diagnostics are worth checking alongside your equipment choices.']},
+    some:  {head:'Modest Weatherization Opportunity', color:'#9ccb3b', name:'Modest Weatherization Opportunity',
+            body:['Modest opportunity for comfort improvements from weatherization.',
+                  'Your house already performs reasonably well, so more versatile HVAC equipment is increasingly likely to do the heavy lifting on comfort.']},
+    small: {head:'Very Small Weatherization Opportunity', color:'#2e8b3a', name:'Very Small Weatherization Opportunity',
+            body:['Very small opportunity for weatherization causing comfort improvements, and high likelihood that choosing more versatile equipment will solve comfort issues.']}
   };
   // Estimated boundaries (therms per sq ft per year), placed between the benchmark markers.
   var T_GREAT = 0.74;  // between 50-year-old (0.77) and New Home (0.58)
@@ -324,7 +363,9 @@
     popup.hidden=false;
     $('popHead').innerHTML=c.head;
     $('popHead').style.background=c.color;
-    $('popBody').textContent=c.body;
+    var pb=$('popBody');
+    pb.innerHTML='';
+    c.body.forEach(function(t){ var p=document.createElement('p'); p.textContent=t; pb.appendChild(p); });
     // keep popup inside the results area
     var ph=popup.offsetHeight, rh=results.clientHeight;
     var py=Math.max(ph/2+4, Math.min(rh-ph/2-4, y));
