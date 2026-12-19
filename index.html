@@ -218,13 +218,13 @@
   <section class="below" id="key">
     <h2>What does it mean? Look below: Key to 4 pop up categories</h2>
     <dl class="key">
-      <dt><span class="tag" style="background:#e02020">Great Weatherization Opportunity</span> Great opportunity for improving comfort with weatherization.</dt>
+      <dt><span class="tag" style="background:#e02020">Weatherization needed</span> Great opportunity for improving comfort with weatherization.</dt>
       <dd>Even choosing the best HVAC is unlikely to solve your comfort issues. You may have difficulty keeping the home evenly comfortable because most of the heat created is quickly going outdoors. This home typically has snow melting off the roof before other homes in the neighborhood, and ice damming may be a frustrating and costly problem. Consider weatherization, or weatherization diagnostics, ahead of or alongside HVAC replacement.</dd>
-      <dt><span class="tag" style="background:#f2b320;color:#fff">Good Weatherization Opportunity</span> Good opportunity for improving comfort with weatherization.</dt>
+      <dt><span class="tag" style="background:#f2b320;color:#fff">Targeted weatherization likely</span> Good opportunity for improving comfort with weatherization.</dt>
       <dd>There is still enough room to improve the house itself that weatherization diagnostics are worth checking alongside your equipment choices. Homeowners here often feel the comfort they are getting does not match what they are spending, and want to understand where the best opportunities for improvement lie before investing, rather than using the old "throw money and hope" approach.</dd>
-      <dt><span class="tag" style="background:#9ccb3b">Modest Weatherization Opportunity</span> Modest opportunity for comfort improvements from weatherization.</dt>
+      <dt><span class="tag" style="background:#9ccb3b">Better equipment may solve</span> Modest opportunity for comfort improvements from weatherization.</dt>
       <dd>Your house already performs reasonably well, so choosing more versatile HVAC equipment is increasingly likely to do the heavy lifting on comfort. Weatherization may still help with comfort imbalances or ice dams, but it is less likely to be the main fix.</dd>
-      <dt><span class="tag" style="background:#2e8b3a">Very Small Weatherization Opportunity</span> Very small opportunity for weatherization causing comfort improvements, and high likelihood that choosing more versatile equipment will solve comfort issues.</dt>
+      <dt><span class="tag" style="background:#2e8b3a">Better equipment usually solves</span> Very small opportunity for weatherization causing comfort improvements, and high likelihood that choosing more versatile equipment will solve comfort issues.</dt>
       <dd>A house that already performs this well has little left to gain from weatherization. If comfort issues remain, look first at choosing more versatile HVAC equipment.</dd>
     </dl>
     <p style="margin-top:14px"><em>Remember, energy efficiency doesn't mean turning back the thermostat… …it means keeping the heat in the house!</em></p>
@@ -275,16 +275,16 @@
 
   // Pop-up categories: weatherization opportunity for improving comfort (updated Dec 2026 at Ted's request).
   var CATS = {
-    great: {head:'Great Weatherization Opportunity', color:'#e02020', name:'Great Weatherization Opportunity',
+    great: {head:'Weatherization needed', color:'#e02020', name:'Weatherization needed',
             body:['Great opportunity for improving comfort with weatherization.',
                   'Even choosing the best HVAC is unlikely to solve your comfort issues, so consider weatherization or weatherization diagnostics ahead of HVAC replacement.']},
-    good:  {head:'Good Weatherization Opportunity', color:'#f2b320', name:'Good Weatherization Opportunity',
+    good:  {head:'Targeted weatherization likely', color:'#f2b320', name:'Targeted weatherization likely',
             body:['Good opportunity for improving comfort with weatherization.',
                   'Weatherization diagnostics are worth checking alongside your equipment choices.']},
-    some:  {head:'Modest Weatherization Opportunity', color:'#9ccb3b', name:'Modest Weatherization Opportunity',
+    some:  {head:'Better equipment may solve', color:'#9ccb3b', name:'Better equipment may solve',
             body:['Modest opportunity for comfort improvements from weatherization.',
                   'Your house already performs reasonably well, so more versatile HVAC equipment is increasingly likely to do the heavy lifting on comfort.']},
-    small: {head:'Very Small Weatherization Opportunity', color:'#2e8b3a', name:'Very Small Weatherization Opportunity',
+    small: {head:'Better equipment usually solves', color:'#2e8b3a', name:'Better equipment usually solves',
             body:['Very small opportunity for weatherization causing comfort improvements, and high likelihood that choosing more versatile equipment will solve comfort issues.']}
   };
   // Estimated boundaries (therms per sq ft per year), placed between the benchmark markers.
