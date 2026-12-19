@@ -145,6 +145,15 @@
     .why{margin-top:2px; margin-bottom:4px}
     .how{margin-bottom:3px}
   }
+
+  .gas-units{display:inline-flex; border:1px solid #8a8a8a; border-radius:4px; overflow:hidden; margin-left:4px; vertical-align:middle}
+  .gas-units[hidden]{display:none}
+  .gas-units button{border:0; background:#f2f2f2; color:#222; font:inherit; font-size:.82rem; font-weight:600; padding:4px 8px; cursor:pointer; border-right:1px solid #b5b5b5; line-height:1.1}
+  .gas-units button:last-child{border-right:0}
+  .gas-units button.active{background:#2e8b3a; color:#fff}
+  @media (max-width: 600px){
+    .gas-units button{font-size:.76rem; padding:3px 6px}
+  }
 </style>
 </head>
 <body>
@@ -171,7 +180,12 @@
       <label for="usage">Annual Usage</label>
       <div class="field">
         <input type="number" id="usage" name="usage" inputmode="decimal" step="any" min="0" value="1467.30">
-        <span class="unit" id="unit">therms</span>
+        <span class="unit" id="unit" hidden>therms</span>
+        <div class="gas-units" id="gasUnits" role="group" aria-label="Natural gas unit">
+          <button type="button" data-unit="therms" class="active" aria-pressed="true">therms</button>
+          <button type="button" data-unit="ccf" aria-pressed="false">CCF</button>
+          <button type="button" data-unit="mcf" aria-pressed="false">MCF</button>
+        </div>
       </div>
       <label for="sqft">Square Footage</label>
       <div class="field">
@@ -266,6 +280,12 @@
   var Y0 = 373.25/384, K = 347.45/384;
 
   // BTU per unit, relative to one therm of natural gas (100,000 BTU).
+  var GAS_UNITS = {
+    therms: {label:'therms', thermsPerUnit:1},
+    ccf:    {label:'CCF',    thermsPerUnit:1.037},
+    mcf:    {label:'MCF',    thermsPerUnit:10.37}
+  };
+  var gasUnit = 'therms';
   var FUELS = {
     gas:      {unit:'therms',  thermsPerUnit:1},
     oil:      {unit:'gallons', thermsPerUnit:138500/100000},
@@ -293,7 +313,7 @@
   var T_SOME  = 0.17;  // between High Efficiency (0.33) and Net Zero (0)
 
   var $ = function(id){ return document.getElementById(id); };
-  var fuelEl=$('fuel'), usageEl=$('usage'), sqftEl=$('sqft'), unitEl=$('unit'), errEl=$('err');
+  var fuelEl=$('fuel'), usageEl=$('usage'), sqftEl=$('sqft'), unitEl=$('unit'), gasUnitsEl=$('gasUnits'), errEl=$('err');
   var results=$('results'), scale=$('scale'), marker=$('marker'), popup=$('popup'), summary=$('summary');
 
   // Draw benchmark labels and dots
@@ -339,8 +359,14 @@
   }
 
   function calculate(){
+    var isGas = (fuelEl.value === 'gas');
     var fuel=FUELS[fuelEl.value] || FUELS.gas;
-    unitEl.textContent=fuel.unit;
+    var gu = GAS_UNITS[gasUnit] || GAS_UNITS.therms;
+    var activeUnit = isGas ? gu.label : fuel.unit;
+    var activeFactor = isGas ? gu.thermsPerUnit : fuel.thermsPerUnit;
+    gasUnitsEl.hidden = !isGas;
+    unitEl.hidden = isGas;
+    unitEl.textContent = activeUnit;
     var usage=parseFloat(String(usageEl.value).replace(/,/g,''));
     var sqft=parseFloat(String(sqftEl.value).replace(/,/g,''));
     if (!(usage >= 0) || !(sqft > 0)) {
@@ -349,7 +375,7 @@
       return;
     }
     errEl.textContent='';
-    var therms = usage * fuel.thermsPerUnit;
+    var therms = usage * activeFactor;
     var I = therms / sqft;
     var frac = Y0 - K*I;
     var clamped = Math.max(0.015, Math.min(0.985, frac));
@@ -372,13 +398,25 @@
     popup.style.top=py+'px';
 
     var fuelName=fuelEl.options[fuelEl.selectedIndex].text;
-    summary.innerHTML='<strong>' + fuelName + '</strong>: ' + usage.toLocaleString() + ' ' + fuel.unit +
+    var convNote = !isGas ? ' (converted to natural-gas equivalent)' : (gasUnit!=='therms' ? ' (' + Math.round(therms).toLocaleString() + ' therms)' : '');
+    summary.innerHTML='<strong>' + fuelName + '</strong>: ' + usage.toLocaleString() + ' ' + activeUnit +
       ' per year for ' + sqft.toLocaleString() + ' sq ft = <strong>' + I.toFixed(2) +
-      ' therms per sq ft per year</strong>' + (fuelEl.value!=='gas' ? ' (converted to natural-gas equivalent)' : '') +
+      ' therms per sq ft per year</strong>' + convNote +
       '. Your home lands near <strong>' + nearestBenchmark(clamped) + '</strong>: <strong>' + c.name + '</strong>.';
   }
 
   $('form').addEventListener('submit', function(e){ e.preventDefault(); calculate(); });
+  gasUnitsEl.addEventListener('click', function(e){
+    var btn = e.target.closest('button[data-unit]');
+    if (!btn) return;
+    gasUnit = btn.getAttribute('data-unit');
+    Array.prototype.forEach.call(gasUnitsEl.querySelectorAll('button'), function(b){
+      var on = (b === btn);
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    calculate();
+  });
   [usageEl, sqftEl, fuelEl].forEach(function(el){
     el.addEventListener('input', calculate);
     el.addEventListener('change', calculate);
